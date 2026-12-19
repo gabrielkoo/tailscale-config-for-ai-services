@@ -104,7 +104,8 @@
 						If you would like to use Claude / Anthropic services that are country allowlisted.
 						Covers: claude.ai web app, Desktop app, API, CDN, static assets,
 						artifacts (*.claudeusercontent.com), connector widgets
-						(*.claudemcpcontent.com), plus fraud/telemetry endpoints.
+						(*.claudemcpcontent.com), voice mode (ElevenLabs TTS /
+						Deepgram STT provider hosts), plus fraud/telemetry endpoints.
 						Note: wildcard domains do not include the parent domain, so the
 						apex entries (anthropic.com, claude.app) are listed separately.
 						Ref: https://code.claude.com/docs/en/network-config
@@ -121,6 +122,8 @@
 							"*.claude.app",
 							"*.claudeusercontent.com",
 							"*.claudemcpcontent.com",
+							"api.elevenlabs.io",
+							"api.deepgram.com",
 							"*.siftscience.com",
 							"public.api.prod.gcp.sift.com",
 							"ocsp.edge.digicert.com",
