@@ -21,18 +21,32 @@
 					{
 						"name":       "openai",
 						"connectors": ["tag:ai-connector"],
+						/*
+						ChatGPT web / apps, OpenAI API and docs.
+						*.oaiusercontent.com carries file uploads and generated files;
+						without it text chat works but attachments fail.
+						Note: ChatGPT Voice uses UDP 3478 to OpenAI IP ranges, which a
+						domain-based app connector cannot route.
+						Ref: https://help.openai.com/en/articles/9247338
+						*/
 						"domains": [
 							"openai.com",
 							"auth.openai.com",
 							"*.openai.com",
 							"chatgpt.com",
 							"*.chatgpt.com",
+							"chat.com",
 							"*.chat.openai.com",
+							"oaistatic.com",
 							"*.oaistatic.com",
+							"oaiusercontent.com",
+							"*.oaiusercontent.com",
+							"oaistatsig.com",
+							"*.oaistatsig.com",
+							"cdn.openaimerge.com",
 							"*.chat.openai.com.cdn.cloudflare.net",
 							"openai.com.cdn.cloudflare.net",
 							"*.openai.com.cdn.cloudflare.net",
-							"sora.com",
 						],
 					},
 					{
@@ -88,15 +102,25 @@
 						"connectors": ["tag:ai-connector"],
 						/*
 						If you would like to use Claude / Anthropic services that are country allowlisted.
-						Covers: claude.ai web app, API, CDN, static assets, plus fraud/telemetry endpoints.
+						Covers: claude.ai web app, Desktop app, API, CDN, static assets,
+						artifacts (*.claudeusercontent.com), connector widgets
+						(*.claudemcpcontent.com), plus fraud/telemetry endpoints.
+						Note: wildcard domains do not include the parent domain, so the
+						apex entries (anthropic.com, claude.app) are listed separately.
+						Ref: https://code.claude.com/docs/en/network-config
 						*/
 						"domains": [
 							"claude.ai",
 							"api.anthropic.com",
 							"*.claude.ai",
+							"anthropic.com",
 							"*.anthropic.com",
 							"claude.com",
 							"*.claude.com",
+							"claude.app",
+							"*.claude.app",
+							"*.claudeusercontent.com",
+							"*.claudemcpcontent.com",
 							"*.siftscience.com",
 							"public.api.prod.gcp.sift.com",
 							"ocsp.edge.digicert.com",

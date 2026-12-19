@@ -34,10 +34,10 @@ If you are turning on a always-on VPN just for the sake of securely connecting t
   - [x] NotebookLM (notebooklm.google.com)
   - [x] Google Antigravity (antigravity.google, the agentic IDE)
 - [x] OpenAI
-  - [x] ChatGPT Web (chatgpt.com and mobile app version on iOS)
-  - [x] Sora.com
+  - [x] ChatGPT Web (chatgpt.com and mobile app version on iOS), including file uploads and generated files (*.oaiusercontent.com)
   - [x] OpenAI documentation (platform.openai.com)
-- [x] Anthropic / Claude (claude.ai web + api.anthropic.com) (Thanks [@alexlau811](http://github.com/alexlau811/))
+  - [ ] ChatGPT Voice: uses UDP 3478 to OpenAI IP ranges, so a domain-based app connector cannot route it
+- [x] Anthropic / Claude (claude.ai web, Desktop app, api.anthropic.com, artifacts and connector widgets) (Thanks [@alexlau811](http://github.com/alexlau811/))
 - [x] Groq (groq.com)
 - [x] Kiro
 - [x] Amazon Bedrock
