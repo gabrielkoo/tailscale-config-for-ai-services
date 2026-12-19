@@ -124,12 +124,28 @@
 							"*.claudemcpcontent.com",
 							"api.elevenlabs.io",
 							"api.deepgram.com",
+							"*.host.rtc.elevenlabs.io",
+							"turn.rtc.elevenlabs.io",
+							"livekit.rtc.elevenlabs.io",
 							"*.siftscience.com",
 							"public.api.prod.gcp.sift.com",
 							"ocsp.edge.digicert.com",
 							"o1158394.ingest.us.sentry.io",
 							"e3913.cd.akamaiedge.net",
 						],
+						/* Voice mode media is WebRTC/TURN over UDP 3478 via
+						   ElevenLabs' self-hosted LiveKit on GCP. TURN hosts are
+						   ip-<a-b-c-d>.host.rtc.elevenlabs.io with ephemeral IPs:
+						   ElevenLabs publishes no narrow IP range (only "any IP,
+						   including goog.json"; the static 199.88.252.0/24 is
+						   Enterprise SIP only), and the Claude app does not
+						   resolve the TURN hostname via tailnet DNS, so domain
+						   routes never learn. An explicit route is required.
+						   Observed 2026-12-19: 34.186.249.240, in GCP us-east5
+						   34.186.224.0/19, routed whole so TURN host rotation
+						   within the region keeps working. If voice breaks,
+						   capture the new TURN IP via an exit node and update. */
+						"routes": ["34.186.224.0/19"],
 					},
 					{
 						"name":       "groq",

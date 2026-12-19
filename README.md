@@ -37,7 +37,7 @@ If you are turning on a always-on VPN just for the sake of securely connecting t
   - [x] ChatGPT Web (chatgpt.com and mobile app version on iOS), including file uploads and generated files (*.oaiusercontent.com)
   - [x] OpenAI documentation (platform.openai.com)
   - [ ] ChatGPT Voice: uses UDP 3478 to OpenAI IP ranges, so a domain-based app connector cannot route it
-- [x] Anthropic / Claude (claude.ai web, Desktop app, api.anthropic.com, artifacts, connector widgets and voice mode via ElevenLabs/Deepgram hosts) (Thanks [@alexlau811](http://github.com/alexlau811/))
+- [x] Anthropic / Claude (claude.ai web, Desktop app, api.anthropic.com, artifacts, connector widgets and voice mode via ElevenLabs LiveKit TURN (explicit GCP us-east5 route, see tailscale-acl.js)) (Thanks [@alexlau811](http://github.com/alexlau811/))
 - [x] Groq (groq.com)
 - [x] Kiro
 - [x] Amazon Bedrock
